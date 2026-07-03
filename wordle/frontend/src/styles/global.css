@@ -1,0 +1,98 @@
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette – light mode */
+  --bg:            #ffffff;
+  --bg-secondary:  #f4f4f4;
+  --border:        #d3d6da;
+  --text:          #1a1a1b;
+  --text-muted:    #787c7e;
+  --header-bg:     #ffffff;
+  --header-border: #d3d6da;
+
+  /* Tile states */
+  --tile-empty-bg:  #ffffff;
+  --tile-filled-bg: #ffffff;
+  --tile-green:     #538d4e;
+  --tile-yellow:    #b59f3b;
+  --tile-gray:      #787c7e;
+  --tile-text:      #ffffff;
+
+  /* Keyboard */
+  --key-bg:   #d3d6da;
+  --key-text: #1a1a1b;
+
+  /* Toast */
+  --toast-bg:   #1a1a1b;
+  --toast-text: #ffffff;
+
+  /* Layout */
+  --tile-size: 62px;
+  --tile-gap:  5px;
+  --radius:    4px;
+}
+
+[data-theme='dark'] {
+  --bg:            #121213;
+  --bg-secondary:  #1a1a1b;
+  --border:        #3a3a3c;
+  --text:          #ffffff;
+  --text-muted:    #818384;
+  --header-bg:     #121213;
+  --header-border: #3a3a3c;
+
+  --tile-empty-bg:  #121213;
+  --tile-filled-bg: #121213;
+  --tile-green:     #538d4e;
+  --tile-yellow:    #b59f3b;
+  --tile-gray:      #3a3a3c;
+  --tile-text:      #ffffff;
+
+  --key-bg:   #818384;
+  --key-text: #ffffff;
+
+  --toast-bg:   #ffffff;
+  --toast-text: #121213;
+}
+
+html {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s, color 0.25s;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Toast slide-in ──────────────────────────────────────────────────────── */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-12px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0)      scale(1);   }
+}
+
+/* ── Confetti fall ───────────────────────────────────────────────────────── */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-60px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }

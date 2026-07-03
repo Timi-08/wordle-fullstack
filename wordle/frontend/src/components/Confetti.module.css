@@ -1,0 +1,17 @@
+.container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+.piece {
+  position: absolute;
+  top: -20px;
+  animation: confetti-fall linear forwards;
+  opacity: 0;
+}

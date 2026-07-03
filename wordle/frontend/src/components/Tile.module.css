@@ -1,0 +1,79 @@
+.tile {
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--tile-empty-bg);
+  user-select: none;
+  border-radius: var(--radius);
+  /* perspective needed for the 3-D flip */
+  perspective: 250px;
+}
+
+/* ── Letter typed, not yet submitted ─────────────────────────────────────── */
+.filled {
+  border-color: #878a8c;
+  color: var(--text);
+  background: var(--tile-filled-bg);
+}
+
+/* ── Revealed colours ────────────────────────────────────────────────────── */
+.correct { background: var(--tile-green);  border-color: var(--tile-green);  color: var(--tile-text); }
+.present { background: var(--tile-yellow); border-color: var(--tile-yellow); color: var(--tile-text); }
+.red     { background: #c0392b; border-color: #c0392b; color: var(--tile-text); }
+
+/* ── Flip reveal ─────────────────────────────────────────────────────────── */
+/*
+ * The tile already has its final colour class before this animation fires.
+ * The trick: rotate to 90° (invisible) at exactly the midpoint so the viewer
+ * only sees the coloured "back face" as it rotates back to 0°.
+ */
+.reveal {
+  animation: tileFlip 0.5s ease forwards;
+}
+
+@keyframes tileFlip {
+  0%   { transform: rotateX(0deg);   }
+  45%  { transform: rotateX(-90deg); }  /* disappear */
+  55%  { transform: rotateX(-90deg); }  /* hold invisible – colour is set */
+  100% { transform: rotateX(0deg);   }  /* reappear with colour */
+}
+
+/* ── Pop on key press ────────────────────────────────────────────────────── */
+.pop {
+  animation: tilePop 0.1s ease;
+}
+
+@keyframes tilePop {
+  0%   { transform: scale(1);    }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1);    }
+}
+
+/* ── Bounce on win ───────────────────────────────────────────────────────── */
+.bounce {
+  animation: tileBounce 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+}
+
+@keyframes tileBounce {
+  0%, 100% { transform: translateY(0);    }
+  25%       { transform: translateY(-22px);}
+  50%       { transform: translateY(-10px);}
+  75%       { transform: translateY(-16px);}
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .tile {
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
+  }
+}
